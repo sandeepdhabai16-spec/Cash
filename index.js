@@ -303,13 +303,20 @@ async function api_smartcoin(mobile) {
     const url = 'https://webapp.smartcoin.co.in/webflow/pre_auth/otp/request';
     const data = JSON.stringify({
         phone_number: mobile,
-        app_version: '100' + (Math.floor(Math.random() * 100) + 100),
+        app_version: '668',
         channel: 'IVR',
         request_type: 'REGISTRATION',
         onboarding_consent: true
     });
     const headers = {
+        'Host': 'webapp.smartcoin.co.in',
         'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36',
+        'Accept-Encoding': 'gzip',
+        'Origin': 'https://webapp.smartcoin.co.in',
+        'Referer': 'https://webapp.smartcoin.co.in/',
+        'package-name': 'in.rebase.app',
+        'version-code': '668',
         'X-Forwarded-For': randomIP()
     };
     return callAPI(url, 'POST', headers, data);
